@@ -94,6 +94,37 @@ private List<Compte> selectionner(String sql) throws SQLException {
     }
 
     return comptes;
-} {
+}
+ {
+    // 1. Déposer de l'argent
+public int deposer(String numero, long montant) throws SQLException {
+
+    String sql = "UPDATE compte SET solde = solde + "
+            + montant + " WHERE numero = '" + numero + "'";
+
+    return executer(sql);
+}
+
+
+// 2. Changer le titulaire
+public int changerTitulaire(String numero, String titulaire)
+        throws SQLException {
+
+    String sql = "UPDATE compte SET titulaire = '"
+            + titulaire + "' WHERE numero = '" + numero + "'";
+
+    return executer(sql);
+}
+
+
+// 3. Ajouter un bonus par type
+public int bonusParType(String type, long bonus)
+        throws SQLException {
+
+    String sql = "UPDATE compte SET solde = solde + "
+            + bonus + " WHERE type = '" + type + "'";
+
+    return executer(sql);
+}
     
 }
